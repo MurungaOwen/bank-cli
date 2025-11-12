@@ -6,9 +6,9 @@ import java.util.*;
 
 public class AccountDAO {
     private static final String FILE_PATH = "accounts.dat";
-
     public void saveAccount(Account account) {
         List<Account> accounts = getAllAccounts();
+        accounts.removeIf(a -> a.getAccountNumber().equals(account.getAccountNumber()));
         accounts.add(account);
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(FILE_PATH))) {
             oos.writeObject(accounts);

@@ -8,15 +8,14 @@ public class AccountService {
     private final AccountDAO accountDAO = new AccountDAO();
 
     /** Create a new account for a user with optional initial deposit */
-    public Account createAccount(String userId, double initialDeposit) {
+    public Account createAccount(String userId, String pin, double initialDeposit) {
         String accountNumber = "ACC" + System.currentTimeMillis(); // simple unique number
-        Account account = new Account(accountNumber, userId);
+        Account account = new Account(accountNumber, userId, pin);
         account.deposit(initialDeposit);
         accountDAO.saveAccount(account);
         System.out.println("Account created: " + accountNumber + " | Balance: " + account.getBalance());
         return account;
     }
-
     /** View all accounts for a given user */
     public void viewAccounts(String userId) {
         List<Account> accounts = accountDAO.getAccountsByUserId(userId);
@@ -64,6 +63,20 @@ public class AccountService {
         } else {
             System.out.println("Account not found.");
             return -1;
+        }
+    }
+
+    /** Check balance with PIN validation */
+    public void checkBalance(String accountNumber, String pin) {
+        Account account = accountDAO.getAccountByNumber(accountNumber);
+        if (account != null) {
+            if (account.validatePin(pin)) {
+                System.out.println("Account Balance: " + account.getBalance());
+            } else {
+                System.out.println("Invalid PIN.");
+            }
+        } else {
+            System.out.println("Account not found.");
         }
     }
 }

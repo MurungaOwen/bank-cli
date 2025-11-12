@@ -4,7 +4,7 @@ import com.bank.cli.model.User;
 import java.io.*;
 import java.util.*;
 
-public class userDAO {
+public class UserDAO {
     private static final String FILE_PATH = "users.dat"; // file to store users
 
     /** Save a new user to file */
@@ -30,25 +30,25 @@ public class userDAO {
         }
     }
 
-    /** Find a user by username */
-    public User getUserByUsername(String username) {
+    /** Find a user by name */
+    public User findUserByName(String name) {
         return getAllUsers().stream()
-                .filter(u -> u.getUsername().equalsIgnoreCase(username))
+                .filter(u -> u.getName().equalsIgnoreCase(name))
                 .findFirst()
                 .orElse(null);
     }
 
-    /** Authenticate a user by username and password */
-    public User login(String username, String password) {
+    /** Authenticate a user by name and password */
+    public User findUserByNameAndPassword(String name, String password) {
         return getAllUsers().stream()
-                .filter(u -> u.getUsername().equals(username) && u.getPassword().equals(password))
+                .filter(u -> u.getName().equals(name) && u.getPassword().equals(password))
                 .findFirst()
                 .orElse(null);
     }
 
-    /** Check if username already exists */
-    public boolean usernameExists(String username) {
+    /** Check if name already exists */
+    public boolean nameExists(String name) {
         return getAllUsers().stream()
-                .anyMatch(u -> u.getUsername().equalsIgnoreCase(username));
+                .anyMatch(u -> u.getName().equalsIgnoreCase(name));
     }
 }
